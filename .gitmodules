@@ -1,3 +1,4 @@
 [submodule "sibpanel_v2"]
 	path = sibpanel_v2
-	url = ssh://git@localhost:8043/a.aghaei/sibpanel_v2.git
+	url = https://github.com/aghaiepor/bilitpanel.git
+	branch = municipality_prod
