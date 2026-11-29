@@ -1,0 +1,15 @@
+{
+    "configurations": [
+        {
+            "name": "Laravel: Docker",
+            "type": "docker",
+            "request": "launch",
+            "preLaunchTask": "docker-compose: up",
+            "dockerCompose": {
+                "dockerComposeFile": "${workspaceFolder}/docker-compose.yml",
+                "service": "sibpanel-v2",
+                "workspaceFolder": "/var/www"
+            }
+        }
+    ]
+}

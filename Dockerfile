@@ -17,10 +17,10 @@ RUN test -n "$APT_MIRROR" && \
     rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/
-COPY sibpanel_v2/composer.json ./
-RUN composer update --no-interaction --no-progress --prefer-dist --optimize-autoloader --no-scripts
 COPY sibpanel_v2/ ./
-RUN composer dump-autoload --no-interaction --optimize
+COPY larav_env .env
+ENV COMPOSER_PROCESS_TIMEOUT=900
+RUN if [ ! -f vendor/autoload.php ]; then composer update --no-interaction --no-progress --prefer-dist --optimize-autoloader --no-scripts; else composer dump-autoload --no-interaction --optimize; fi
 COPY laravel.ini /etc/php/8.3/fpm/conf.d/99-laravel.ini
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY default.conf /etc/nginx/conf.d/default.conf

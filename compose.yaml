@@ -1,0 +1,10 @@
+services:
+  yargsparser:
+    image: yargsparser
+    build:
+      context: sibpanel_v2/node_modules/yargs-parser
+      dockerfile: ./Dockerfile
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3000:3000
